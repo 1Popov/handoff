@@ -1,7 +1,7 @@
 ---
 name: handoff
 description: >
-  Verified knowledge transfer between Claude Code sessions after /clear.
+  Verified knowledge transfer between two Claude Code sessions running side by side.
   pack (old session) consolidates and writes everything; unpack (new session)
   reads everything and answers the interview; check (old session) grades.
 argument-hint: "pack | unpack | check"
