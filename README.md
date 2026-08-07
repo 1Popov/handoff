@@ -12,7 +12,7 @@ down. A document read closely looks exactly like one that was skimmed, and nothi
 handoff tells the two apart: you do not always write everything down and sometimes, even if rarely,
 important information is lost on every transfer.
 
-So this one does not stop at writing it down. The questions come out of what the old session
+So `/handoff` does not stop at writing it down. The questions come out of what the old session
 actually knows. Every answer has to cite the document it came from, or say plainly that the answer
 is not there. Then the session that wrote the questions grades what came back against its own
 memory, one verdict at a time.
