@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "handoff-skill",
+  "description": "Verified knowledge transfer between Claude Code sessions",
+  "owner": {
+    "name": "Ivan Popov",
+    "email": "ivan.a.popov@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "handoff",
+      "description": "Hands a session to a fresh one and grades the transfer before it prints the green light",
+      "license": "MIT",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}
