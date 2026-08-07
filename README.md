@@ -47,7 +47,7 @@ git clone https://github.com/1Popov/handoff.git ~/.claude/skills/handoff
 ```
 
 Windows PowerShell does not expand a leading `~` in an argument it hands to `git`. It exits zero,
-prints nothing, and creates a directory named `~` beside you, so write `$HOME` out:
+reports a successful clone, and creates a directory named `~` beside you, so write `$HOME` out:
 
 ```powershell
 git clone https://github.com/1Popov/handoff.git "$HOME\.claude\skills\handoff"
