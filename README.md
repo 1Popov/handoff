@@ -1,7 +1,11 @@
 # handoff
 
-Verified knowledge transfer between Claude Code sessions. `/handoff` has the old session write an
-exam, the new session take it, and the old session mark it — before anything is called transferred.
+**`/handoff` does not ask the next session to read your project. It asks it to prove that it did.**
+
+Verified knowledge transfer between Claude Code sessions: the old session writes an exam, the new
+session takes it, and the old session marks it — before anything is called transferred. What ends
+the transfer is not a document you hope was enough. It is a graded record of what the next session
+actually knew, and a green light some session had to earn.
 
 You end a long session and open a fresh one. It reads the handoff document, says it has the picture,
 and sounds right. Then it proposes the thing the last session ruled out, for a reason nobody wrote
@@ -14,6 +18,18 @@ it actually knows. The new session answers them from the project's own documents
 for every answer, or says plainly that the answer is not there. The old session grades those answers
 against its own memory. Nothing counts as transferred until it has been answered correctly, with a
 source.
+
+It is not another summarizer. A summary is what you already have, and it is the thing that failed:
+nothing about one tells you whether it was read, whether it was enough, or whether the fact that
+mattered was in it. A summary is graded by the next mistake. This is graded before the work starts.
+
+| An ordinary handoff | `/handoff` |
+| --- | --- |
+| writes a document | writes a document, then examines its reader |
+| assumes it was understood | measures whether it was |
+| you find out when the work goes wrong | you find out before the work starts |
+| leaves your documents as they already were | repairs them where the exam proves them wrong |
+| one-way | the answers come back while the old session still remembers |
 
 ## Install
 
