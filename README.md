@@ -12,10 +12,17 @@ down. A document read closely looks exactly like one that was skimmed, and nothi
 handoff tells the two apart: you do not always write everything down and sometimes, even if rarely,
 important information is lost on every transfer.
 
-So `/handoff` does not stop at writing it down. The questions come out of what the old session
-actually knows. Every answer has to cite the document it came from, or say plainly that the answer
-is not there. Then the session that wrote the questions grades what came back against its own
-memory, one verdict at a time.
+So `/handoff` writes it down, then asks the next session questions only a reader could answer. It
+pulls what the old session knows into one handoff document. It writes the questions out of live
+memory, while that memory still exists. Not every subject earns one: a question is spent on a
+decision and why it was taken, on something that must not be done, on the exact next step, or on
+where something lives, and only where it still matters when the work resumes. Anything the old
+session marked BLOCKING gets a question of its own, ahead of the rest.
+
+Then it makes every answer cite the document it came from, or say plainly that the answer is not
+there. It grades what came back against its own memory, one verdict at a time. Where an answer
+proves a document wrong, that document gets repaired on the spot, not filed as a note for later.
+Only then does it print the green light.
 
 A summary cannot do that, and a summary is what you already have. Nothing about one tells you
 whether it was read, whether it was enough, or whether the fact that mattered was in it. Summaries
