@@ -2,26 +2,24 @@
 
 **`/handoff` does not ask the next session to read your project. It asks it to prove that it did.**
 
-Verified knowledge transfer between Claude Code sessions: the old session writes an exam, the new
-session takes it, and the old session marks it — before anything is called transferred. What ends
-the transfer is not a document you hope was enough. It is a graded record of what the next session
-actually knew, and a green light some session had to earn.
+Verified knowledge transfer between Claude Code sessions. The old session writes an exam, the new
+session takes it, and the old session marks it. What ends the transfer is a graded record of what
+the next session actually knew, and a green light some session had to earn.
 
 You end a long session and open a fresh one. It reads the handoff document, says it has the picture,
 and sounds right. Then it proposes the thing the last session ruled out, for a reason nobody wrote
 down. A document read closely looks exactly like one that was skimmed, and nothing in an ordinary
-handoff tells the two apart: you do not always write everything down and sometimes — even if rarely
-— important information is lost on every transfer.
+handoff tells the two apart: you do not always write everything down and sometimes, even if rarely,
+important information is lost on every transfer.
 
-So this one does not stop at writing it down. The old session writes control questions out of what
-it actually knows. The new session answers them from the project's own documents and cites a source
-for every answer, or says plainly that the answer is not there. The old session grades those answers
-against its own memory. Nothing counts as transferred until it has been answered correctly, with a
-source.
+So this one does not stop at writing it down. The questions come out of what the old session
+actually knows. Every answer has to cite the document it came from, or say plainly that the answer
+is not there. Then the session that wrote the questions grades what came back against its own
+memory, one verdict at a time.
 
-It is not another summarizer. A summary is what you already have, and it is the thing that failed:
-nothing about one tells you whether it was read, whether it was enough, or whether the fact that
-mattered was in it. A summary is graded by the next mistake. This is graded before the work starts.
+A summary cannot do that, and a summary is what you already have. Nothing about one tells you
+whether it was read, whether it was enough, or whether the fact that mattered was in it. Summaries
+get graded by the next mistake. These answers get graded first.
 
 | An ordinary handoff | `/handoff` |
 | --- | --- |
@@ -29,7 +27,7 @@ mattered was in it. A summary is graded by the next mistake. This is graded befo
 | assumes it was understood | measures whether it was |
 | you find out when the work goes wrong | you find out before the work starts |
 | leaves your documents as they already were | repairs them where the exam proves them wrong |
-| one-way | the answers come back while the old session still remembers |
+| one-way | the feedback lands while the old session can still check it |
 
 ## Install
 
@@ -100,7 +98,7 @@ Open a second window in the same project, paste that prompt, and run `/handoff u
 what the handoff names, writes its answers, and stops.
 
 Back in the first window, run `/handoff check`. It grades. On green you are done. Otherwise it names
-what to repair and you run the second step again — three rounds at most.
+what to repair and you run the second step again, three rounds at most.
 
 `/clear` is not the move here. Clearing or closing the old window destroys the grader, and `check`
 then grades from an empty context and prints a green light over nothing. Keep that window open until
@@ -116,7 +114,6 @@ OLD SESSION                          NEW SESSION
                                         │
                                         ▼
                                    /handoff unpack
-                                     reads what the handoff names,
                                      answers with a source, stops
                                         │
                                    ANSWERS.md
@@ -125,20 +122,20 @@ OLD SESSION                          NEW SESSION
     one verdict per answer:
     PASS / FAIL / DOC-GAP / DOC-STALE / NO-MEMORY
         │
-        ├── not green ──► repairs the DOCUMENT, then round 2, three at most
+        ├── not green ──► repairs the DOCUMENT, then round 2
         └── green ──────► STATUS: GREEN
 ```
 
 ## What a verdict means
 
 PASS is a correct answer. FAIL is careless reading, and it is the only verdict that blames the
-session answering. DOC-GAP means the fact is genuinely missing from the documents; the session that
-reported it did nothing wrong, and the document is repaired before the correction goes back.
-DOC-STALE means a document asserts something that is no longer true. NO-MEMORY means the grader does
-not hold the expected answer itself — never a pass, and never carrying a green light.
+session answering. DOC-GAP means the fact is genuinely missing from the documents, so the document
+is repaired before the feedback goes back. DOC-STALE means a document asserts something that is no
+longer true. NO-MEMORY means the grader does not hold the expected answer itself. It is never a
+pass, and it never carries a green light.
 
 An honest "not in the seed docs" is graded as a defect in the documents, not in the reader. A
-confident guess with no source is what fails. Admitting a gap is always cheaper than covering one.
+confident guess with no source is what fails.
 
 Here is a real round from this project's own history. The old session asked about a measurement it
 had made itself, one whose result had gone into a project document weeks earlier. The new session
@@ -148,17 +145,16 @@ found that document, read it correctly, and answered with the citation. The grad
 > longer true. […] Nothing is wrong with the reading. The document was wrong. Repaired before this
 > correction was written.
 
-Read that again. The new session did nothing wrong. A later measurement had overturned that entry
-and nobody had updated it, so the document had been quietly lying to every session that read it.
-Nothing about the answer could have revealed that, and no summary or checklist would have caught it.
-The only thing that could was a question whose real answer one session still held in memory, asked
-while it still held it.
+The new session did nothing wrong. A later measurement had overturned that entry and nobody had
+updated it, so the document had been wrong for every session that read it since. Nothing about the
+answer could have revealed it. The only thing that could was a question whose real answer one
+session still held in memory, asked while it still held it.
 
-That is what the return path buys. Most handoffs are one-way: you write the document, the next
-session reads it or does not, and you find out which when something goes wrong. Here the answers
-come back while the old session still remembers, a misreading is corrected before it reaches the
-work, and a wrong document is fixed at its source. Every cycle leaves the project's own documents
-more correct than it found them, audited against a memory that was about to disappear.
+Most handoffs are one-way: you write the document, the next session reads it or does not, and you
+find out which when something goes wrong. This one closes. The answers come back while the old
+session still remembers, a misreading is corrected before it reaches the work, and a wrong document
+is fixed at its source. Every cycle leaves the project's own documents more correct than it found
+them, audited against a memory that was about to disappear.
 
 ## What the new session reads
 
@@ -174,7 +170,7 @@ loop that catches everything else.
 
 ## Boundaries
 
-Six places this will not help you, named here rather than left for you to find.
+Six places this will not help you.
 
 - **It grades what it thought to ask.** At most ten questions, written from one session's memory.
   What that session forgot it knew, it cannot ask about, and no verdict covers it.
@@ -201,12 +197,11 @@ one writer.
 
 A project that already keeps its documents in `.planning/` gets them written into; a project without
 one gets the directory created. The skill needs no framework, and outside Claude Code it needs only
-`git`. It commits exactly the files it wrote or repaired, named one by one, never the working tree
-wholesale, and it never pushes.
+`git`.
 
-`pack` also edits documents you wrote yourself. On its way through it reads the ones the handoff will
-name, and where a fact in them is demonstrably wrong it repairs that document at its source. Those
-edits are staged one by one and committed, so each is visible in the commit and can be undone.
+`pack` also edits documents you wrote yourself, wherever a fact in them is demonstrably wrong. It
+stages what it wrote or repaired one file at a time, named one by one and never the working tree
+wholesale, so every edit is visible in the commit and can be undone on its own. It never pushes.
 
 Why none of this runs by itself, and the three automation options you could add:
 [AUTOMATION.md](AUTOMATION.md).
