@@ -65,7 +65,7 @@ git clone https://github.com/1Popov/handoff.git "$HOME\.claude\skills\handoff"
 
 Then type `/handoff` with no argument. It answers with its three subcommands, which is how you know
 the install took. A running session picks up a newly installed skill without a restart; if yours
-does not, a restart re-scans.
+does not, `/reload-skills` re-scans.
 
 What is installed is the clone, so updating is pulling it and nothing else:
 
@@ -94,7 +94,8 @@ inside Claude Code:
 Installed that way it updates through `/plugin`, never through `git`:
 
 ```
-/plugin marketplace update handoff-skill
+/plugin marketplace update
+/plugin update
 ```
 
 Take one route or the other. Both at once leaves two copies of the same skill on your machine, under
