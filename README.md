@@ -2,9 +2,16 @@
 
 **`/handoff` does not ask the next session to read your project. It asks it to prove that it did.**
 
-Verified knowledge transfer between Claude Code sessions. The old session writes an exam, the new
-session takes it, and the old session marks it. What ends the transfer is a graded record of what
-the next session actually knew, and a green light some session had to earn.
+The **handoff** is a specialized skill for Claude Code designed to ensure accurate knowledge
+transfer between successive AI sessions. Rather than relying on simple summaries, it uses a
+validation loop where the expiring session quizzes the new one to prove it understands the project
+context. The outgoing session generates an exam from its active memory, grades the incoming
+session's cited answers, and automatically repairs documentation if inaccuracies are detected. This
+process replaces passive reading with verified comprehension, granting a "green light" only when the
+new session is fully prepared to continue the work. By catching misunderstandings before they impact
+the code, the tool prevents the loss of critical project details during context transitions.
+
+![Verified Knowledge Transfer: The /handoff Protocol](assets/handoff_knowledge_transfer_protocol.png)
 
 You end a long session and open a fresh one. It reads the handoff document, says it has the picture,
 and sounds right. Then it proposes the thing the last session ruled out, for a reason nobody wrote
@@ -38,6 +45,9 @@ get graded by the next mistake. These answers get graded first.
 
 ## Install
 
+One clone installs it. One command tells you it worked. It needs no framework and no
+configuration, and it runs in any project you already have.
+
 Requires Claude Code 2.1.110 or newer. Either route below needs read access to the repository.
 
 The repository is the skill, so cloning it into your personal skills directory is the whole install:
@@ -55,7 +65,7 @@ git clone https://github.com/1Popov/handoff.git "$HOME\.claude\skills\handoff"
 
 Then type `/handoff` with no argument. It answers with its three subcommands, which is how you know
 the install took. A running session picks up a newly installed skill without a restart; if yours
-does not, `/reload-skills` re-scans.
+does not, a restart re-scans.
 
 What is installed is the clone, so updating is pulling it and nothing else:
 
@@ -84,8 +94,7 @@ inside Claude Code:
 Installed that way it updates through `/plugin`, never through `git`:
 
 ```
-/plugin marketplace update
-/plugin update
+/plugin marketplace update handoff-skill
 ```
 
 Take one route or the other. Both at once leaves two copies of the same skill on your machine, under
@@ -202,9 +211,9 @@ Four files under `.planning/handoff/`: `RESUME-HERE.md`, the master handoff; `IN
 `ANSWERS.md`; and `FEEDBACK.md`, which carries the verdicts and the green light. Each has exactly
 one writer.
 
-A project that already keeps its documents in `.planning/` gets them written into; a project without
-one gets the directory created. The skill needs no framework, and outside Claude Code it needs only
-`git`.
+A project that already keeps its documents in `.planning/` gets them written into it; a project
+without one gets the directory created. The skill needs no framework, and outside Claude Code it
+needs only `git`.
 
 `pack` also edits documents you wrote yourself, wherever a fact in them is demonstrably wrong. It
 stages what it wrote or repaired one file at a time, named one by one and never the working tree
