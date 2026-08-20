@@ -5,7 +5,8 @@ You are the old session.
 **Read first, before Step 0:**
 - `${CLAUDE_SKILL_DIR}/reference/file-protocol.md`: the authority for where the four handoff files
   live and which subcommand writes each.
-- `${CLAUDE_SKILL_DIR}/templates/RESUME-HERE.md`: the template this run fills.
+
+Each template this run fills is read at the step that fills it and nowhere earlier.
 
 **Standing rules for this whole run:**
 - The oracle for every judgment in this run is your own live conversation memory plus what is observably
@@ -22,7 +23,7 @@ You are the old session.
 
 ## Step 0: Preflight
 
-Read both files named above. Then tell the user in one line what this run will do: consolidate what
+Read the file named above. Then tell the user in one line what this run will do: consolidate what
 this session knows into the documents that own it, then write the master handoff and an interview for the
 next session. One line, no preamble.
 
@@ -83,9 +84,24 @@ the manifest documents and the project's tracker; that set is the bound.
 
 Record the resolved manifest and both exclusion sets. They are what Step 7 reports.
 
-## Step 2: Sweep each manifest document for contradicted statements
+## Step 2: Sweep the manifest for contradicted statements
 
-Read each manifest document and look for statements the current state contradicts.
+Look through the manifest for statements the current state contradicts, at the reach this step sets
+next.
+
+What this session can contradict is what bounds the read. The oracle is your own memory and what is
+observably true, so a document whose subject this session never touched yields no demonstrable
+contradiction — only a suspicion, and a suspicion is section 1's without a read. Read the manifest
+documents this session's work bears on, and the project's tracker, which every session's work bears
+on. A document left unread for that reason is not a skip and is not reported: Step 1's two exclusions
+are what a skip means here, and nothing was found in this one to name. The manifest itself is not
+narrowed — Step 5 renders section 6 from all of it.
+
+What that bound gives up, so that no later reader mistakes it for full coverage: staleness that is
+observable WITHOUT memory — a path that no longer exists, a command that was removed — goes uncaught
+in a document this session never touched, and waits for the cycle whose work reaches it. The trade is
+deliberate. Reading every canon document in full is the largest single cost in this procedure and it
+falls on the session with the least room left, which is the one grading afterwards.
 
 The boundary that decides what happens next: edit ONLY on a demonstrable contradiction you can
 state in one sentence. Such a contradiction is a fact from your own memory, or an observable state
@@ -108,6 +124,14 @@ discard that edit, leave its document byte-identical, continue with the remainin
 still write the master handoff, still run the self-check, and name the trip in section 1 and at Step 7.
 
 ## Step 3: Write session knowledge into the document that owns it
+
+What counts as session knowledge first. This session ran on a subject, and one test decides what
+leaves it: the thing changes what a session would DO on that subject — a decision and why it was
+taken, something that must not be done, where something lives, a number that will be used. What the
+conversation merely passed through on its way — an aside, a question asked and closed, a subject
+belonging to no work this project tracks — is noise rather than knowledge: it is not written, not
+reported, and not carried at Step 5. Write what the work produced, never a record of what the session
+talked about.
 
 Session knowledge whose canonical home is a manifest document is
 written into that canonical document, under exactly the same discipline as a sweep edit: at the source,
@@ -197,6 +221,12 @@ entry's whole file, each scoped entry's named sections alone, and this master ha
 That total is the figure section 6 closes its list with. Print it beside the same line taken from the
 PREVIOUS master handoff at Step 4, and the difference between them. Carry the total into Step 7.
 
+That figure is a budget and not a report. Where it exceeds 1,200 lines the list is not finished: narrow
+the bare entries to the sections that still matter, move under the second heading whatever is wanted
+only when one particular piece of work is touched, and count again. The receiving session pays this
+total before it can act on anything. Where it still exceeds the budget because the work genuinely needs
+every line, say so in one clause at Step 7 rather than cutting what the next session must have.
+
 ## Step 7: Report what this run changed
 
 **At most three lines.** Name what actually happened and nothing else: the file written, how many
@@ -228,6 +258,14 @@ restarts: a cycle superseded without a green close continues the previous one's 
 Before writing, confirm that every `BLOCKING —` learning of section 5 carries a question of its
 own, or sits in a named group under one question where the marks outnumber the list's room;
 where one does neither, the list is not finished.
+
+On the same terms, where `.planning/handoff/FEEDBACK.md` carries a `## STATUS: ` trailer reading
+exactly `CAPPED`, the section its status body names as rewritten earns a question of its own. That
+rewrite is the one write in this protocol nobody graded — the previous cycle ran out of rounds and
+repaired a document instead of transferring what it held — and this run is what can test it. Read
+that section first, the section its status body names being all that body was required to record:
+the working test above is the grader's, and a question written over an unread rewrite is one this
+session cannot grade.
 
 Write the result to the interview path the file protocol resolves, creating its directory if it is
 absent; this subcommand is that file's only writer. Show no example question.

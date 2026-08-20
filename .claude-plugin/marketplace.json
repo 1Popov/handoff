@@ -3,8 +3,7 @@
   "name": "handoff-skill",
   "description": "Verified knowledge transfer between Claude Code sessions",
   "owner": {
-    "name": "Ivan Popov",
-    "email": "ivan.a.popov@gmail.com"
+    "name": "Ivan Popov"
   },
   "plugins": [
     {

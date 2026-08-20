@@ -17,8 +17,8 @@ DOC-GAP, not a failure; the document is repaired and the question returns next r
 confident guess is a FAIL). The answers go to
 **`.planning/handoff/ANSWERS.md`**, and the session stops there until the user relays the green light
 from the old session. On a round after the first `.planning/handoff/FEEDBACK.md` is read as well, and
-`/handoff unpack` governs which answers are copied forward and which are answered again: this file
-orders neither._
+`/handoff unpack` governs which answers are answered again and which are left to stand as they were:
+this file orders neither._
 
 ## Round {N}
 
@@ -35,7 +35,10 @@ earns a question only by passing both tests. It is one of the four kinds of
 tacit knowledge: a decision and why it was taken, something that must NOT be done, the exact next
 step, or where something lives. And it still matters when the work resumes: a number from an
 intermediate step a later one superseded, or a topic the conversation merely passed through, does
-not. Every learning section 5 of the master handoff opens with `BLOCKING —` earns a question of its
+not.
+Ask every question for what the reader would DO, or for the mechanism, never for what a sentence
+says: a question a document answers by being quoted tests the quoting rather than the transfer, and
+a list of those grades ten PASS while catching nothing. Every learning section 5 of the master handoff opens with `BLOCKING —` earns a question of its
 own, asked for what the reader would DO about it or for the mechanism that prevents it, never for
 what the sentence says. Those take room from the questions this list would otherwise carry: the
 cap holds. Where the marks alone outnumber this list's room, group kindred marks under one

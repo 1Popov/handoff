@@ -44,7 +44,9 @@ RULES: Results and committed numbers, copied as exact strings, never restated fr
 
 <generate id="learnings">
 RULES: Durable operational learnings. What must NOT be done, traps, and things the new session
-should not re-derive. Open with `BLOCKING —` every entry whose violation destroys work or produces
+should not re-derive. A learning belongs to the project, not to the conversation: what the session
+merely passed through on its way to the work earns no line here, however much of the session it took.
+Open with `BLOCKING —` every entry whose violation destroys work or produces
 a false green. Those are the entries the interview must test, so marking one that is merely useful
 spends a question and makes the mark worthless.
 </generate>
@@ -66,7 +68,9 @@ its sections. Name the sections that still matter rather than the document holdi
 is read to those sections and no further, and a section stands for its own subsections. Each heading
 named must identify ONE heading of that document. A bare path is read whole. That is the form to
 justify, not the form to default to: write one only where the whole document still matters, and let
-the scoped form be the ordinary case. Never a directory: it
+the scoped form be the ordinary case. The list carries a line budget, which `pack`'s own self-check
+enforces: what the next session must read before it can act belongs here, and what is wanted only when
+one particular piece of work is touched belongs under the second heading. Never a directory: it
 belongs under the other heading.
 Where the manifest holds no document at all, this zone renders the exact words `no canon document` in
 place of the numbered entries: the bare state is DECLARED, never left as an absent list, and the

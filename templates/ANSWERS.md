@@ -20,7 +20,9 @@ list is this round's own, the exact line `As the preamble records.` and nothing 
 </generate>
 
 <generate id="answers">
-RULES: One numbered item per interview question, matching `INTERVIEW.md`'s numbering. Block shape:
+RULES: One numbered item per question THIS round answers, matching `INTERVIEW.md`'s numbering — every
+question on a first round, and on a later round only the ones `/handoff unpack` sends back. A question
+this round omits is not restated and not marked: the answer it last gave stands. Block shape:
 `N. **{question restated in bold}**` on its own line, then the
 answer prose indented under it. Keep each answer between 1 and 3 sentences.
 EVERY answer cites its source as file + section, or honestly states "not in the seed docs" — a fixed
@@ -35,6 +37,10 @@ counter is the highest `## Round` heading in the file. There is no counter field
 <generate id="round-defects">
 RULES: One line per defect THIS round met while reading that no answer carries — a malformed or
 unresolvable read-list entry, an absent master handoff, a document that contradicts itself, the
-condition that sent the run down the full path. Where there was none, the exact line `None.` and
+condition that sent the run down the full path. One test decides what belongs here: the thing changes
+what a session would DO — a command that would fail, a number that would be used, a rule stated
+backwards, a pointer to something that is gone. Two documents that agree in substance and differ in
+wording, a stale phrase with nothing downstream of it, and a scope this round was not given to read are
+not defects: leave them out. Where there was none, the exact line `None.` and
 nothing else: an empty zone is indistinguishable from an unfilled one.
 </generate>
