@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "handoff-skill",
-  "description": "Verified knowledge transfer between Claude Code sessions",
+  "description": "Close a Claude Code session without losing what it knew",
   "owner": {
     "name": "Ivan Popov"
   },
   "plugins": [
     {
       "name": "handoff",
-      "description": "Hands a session to a fresh one and grades the transfer before it prints the green light",
+      "description": "Two commands: pack writes down what the session knows, unpack has the next session pick up where it stopped",
       "license": "MIT",
       "source": "./",
       "strict": false,

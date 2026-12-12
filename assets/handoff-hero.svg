@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">/handoff: close the session, keep what it knew</title>
+  <desc id="desc">An old Claude Code session with its context almost full runs /handoff pack and writes RESUME-HERE.md into the repository. A fresh session runs /handoff unpack, reads it, and carries on at the exact next step.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1e"/>
+      <stop offset="1" stop-color="#17223d"/>
+    </linearGradient>
+    <linearGradient id="full" x1="0" x2="1">
+      <stop offset="0" stop-color="#f2cc60"/>
+      <stop offset="1" stop-color="#f85149"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3fb950" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3fb950" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .in { animation: in .45s ease-out both; }
+    .fly { animation: fly .9s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes fly { from { opacity: 0; transform: translateX(-120px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .in, .fly { animation: none; } }
+  </style>
+
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+
+  <text x="72" y="116" class="sans" font-size="66" font-weight="800" fill="#f0f6fc"><tspan fill="#3fb950">/</tspan>handoff</text>
+  <text x="72" y="166" class="sans" font-size="31" fill="#c9d4e3">Close the session. Keep what it knew.</text>
+  <text x="1208" y="112" class="sans" font-size="20" fill="#7d8ca3" text-anchor="end">a skill for Claude Code</text>
+
+  <!-- old session -->
+  <g>
+    <rect x="72" y="214" width="470" height="350" rx="14" fill="#0d1426" stroke="#2a3654" stroke-width="2"/>
+    <path d="M86 215 H528 A13 13 0 0 1 541 228 V258 H73 V228 A13 13 0 0 1 86 215 Z" fill="#141d33"/>
+    <circle cx="98" cy="237" r="6" fill="#ff5f57"/><circle cx="120" cy="237" r="6" fill="#febc2e"/><circle cx="142" cy="237" r="6" fill="#28c840"/>
+    <text x="164" y="243" class="sans" font-size="16" fill="#8b98b0">old session</text>
+    <text x="388" y="243" class="sans" font-size="14" fill="#8b98b0" text-anchor="end">context</text>
+    <rect x="398" y="231" width="122" height="12" rx="6" fill="#24304a"/>
+    <rect x="398" y="231" width="116" height="12" rx="6" fill="url(#full)"/>
+    <g class="mono" font-size="21">
+      <text x="100" y="306" class="in" style="animation-delay:.3s"><tspan fill="#3fb950">❯ </tspan><tspan fill="#f0f6fc" font-weight="700">/handoff pack</tspan></text>
+      <text x="100" y="352" class="in" fill="#c9d4e3" style="animation-delay:.8s"><tspan fill="#3fb950">✓ </tspan>your rules, word for word</text>
+      <text x="100" y="390" class="in" fill="#c9d4e3" style="animation-delay:1.1s"><tspan fill="#3fb950">✓ </tspan>every decision, and why</text>
+      <text x="100" y="428" class="in" fill="#c9d4e3" style="animation-delay:1.4s"><tspan fill="#3fb950">✓ </tspan>the dead ends and traps</text>
+      <text x="100" y="466" class="in" fill="#c9d4e3" style="animation-delay:1.7s"><tspan fill="#3fb950">✓ </tspan>the exact next step</text>
+      <text x="100" y="504" class="in" fill="#c9d4e3" style="animation-delay:2s"><tspan fill="#3fb950">✓ </tspan>stale docs fixed, committed</text>
+    </g>
+  </g>
+
+  <!-- the handoff file -->
+  <g class="fly" style="animation-delay:2.4s">
+    <circle cx="640" cy="390" r="112" fill="url(#glow)"/>
+    <path d="M550 390 H574" stroke="#3fb950" stroke-width="3" marker-end="url(#head)"/>
+    <path d="M706 390 H730" stroke="#3fb950" stroke-width="3" marker-end="url(#head)"/>
+    <path d="M588 318 H676 L694 336 V462 H588 Z" fill="#f0f6fc"/>
+    <path d="M676 318 V336 H694 Z" fill="#c9d4e3"/>
+    <rect x="600" y="334" width="52" height="7" rx="3" fill="#3fb950"/>
+    <rect x="600" y="354" width="80" height="5" rx="2.5" fill="#9aa7bb"/>
+    <rect x="600" y="368" width="72" height="5" rx="2.5" fill="#9aa7bb"/>
+    <rect x="600" y="382" width="80" height="5" rx="2.5" fill="#9aa7bb"/>
+    <rect x="600" y="402" width="64" height="5" rx="2.5" fill="#9aa7bb"/>
+    <rect x="600" y="416" width="80" height="5" rx="2.5" fill="#9aa7bb"/>
+    <rect x="600" y="436" width="44" height="5" rx="2.5" fill="#3fb950"/>
+    <text x="640" y="500" class="mono" font-size="16" fill="#f0f6fc" text-anchor="middle">RESUME-HERE.md</text>
+    <text x="640" y="524" class="sans" font-size="14" fill="#7d8ca3" text-anchor="middle">one commit, in your repo</text>
+  </g>
+
+  <!-- new session -->
+  <g>
+    <rect x="738" y="214" width="470" height="350" rx="14" fill="#0d1426" stroke="#2a3654" stroke-width="2"/>
+    <path d="M752 215 H1194 A13 13 0 0 1 1207 228 V258 H739 V228 A13 13 0 0 1 752 215 Z" fill="#141d33"/>
+    <circle cx="764" cy="237" r="6" fill="#ff5f57"/><circle cx="786" cy="237" r="6" fill="#febc2e"/><circle cx="808" cy="237" r="6" fill="#28c840"/>
+    <text x="830" y="243" class="sans" font-size="16" fill="#8b98b0">new session</text>
+    <text x="1054" y="243" class="sans" font-size="14" fill="#8b98b0" text-anchor="end">context</text>
+    <rect x="1064" y="231" width="122" height="12" rx="6" fill="#24304a"/>
+    <rect x="1064" y="231" width="14" height="12" rx="6" fill="#3fb950"/>
+    <g class="mono" font-size="21">
+      <text x="766" y="306" class="in" style="animation-delay:3.3s"><tspan fill="#3fb950">❯ </tspan><tspan fill="#f0f6fc" font-weight="700">/handoff unpack</tspan></text>
+      <text x="766" y="352" class="in" fill="#c9d4e3" style="animation-delay:3.8s"><tspan fill="#3fb950">✓ </tspan>read RESUME-HERE.md</text>
+      <text x="766" y="390" class="in" fill="#c9d4e3" style="animation-delay:4.1s"><tspan fill="#3fb950">✓ </tspan>read the docs it lists</text>
+      <text x="766" y="428" class="in" fill="#c9d4e3" style="animation-delay:4.4s"><tspan fill="#3fb950">✓ </tspan>back at the exact next step</text>
+      <text x="766" y="490" class="in" fill="#56d364" font-weight="700" style="animation-delay:5s"><tspan>✓ </tspan>your rules still hold</text>
+    </g>
+  </g>
+
+  <text x="640" y="608" class="sans" font-size="20" fill="#7d8ca3" text-anchor="middle">two commands <tspan fill="#3fb950">·</tspan> no framework <tspan fill="#3fb950">·</tspan> no config <tspan fill="#3fb950">·</tspan> no dependencies</text>
+</svg>

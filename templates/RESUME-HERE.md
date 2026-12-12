@@ -47,8 +47,7 @@ RULES: Durable operational learnings. What must NOT be done, traps, and things t
 should not re-derive. A learning belongs to the project, not to the conversation: what the session
 merely passed through on its way to the work earns no line here, however much of the session it took.
 Open with `BLOCKING —` every entry whose violation destroys work or produces
-a false green. Those are the entries the interview must test, so marking one that is merely useful
-spends a question and makes the mark worthless.
+a false green; marking one that is merely useful makes the mark worthless.
 </generate>
 
 ## 6. Where everything lives (all verified)
@@ -56,7 +55,7 @@ spends a question and makes the mark worthless.
 ### Read now
 
 <generate id="read-now">
-RULES: What the next session reads before it answers anything, each entry at the scope that entry
+RULES: What the next session reads before it acts, each entry at the scope that entry
 names, as a numbered markdown list in
 read order, repo-relative paths only and never an absolute machine path. Repo-relative means relative
 to the packed project's root, the root this handoff sits two levels below in `.planning/handoff/`, and
@@ -111,16 +110,8 @@ The subcommand is a command the USER types, never an instruction addressed to th
 </generate>
 ```
 
-## 9. Control questions
+## 9. How the next session uses this file
 
-The control questions are not here. They live in `.planning/handoff/INTERVIEW.md`, whose only writer
-is `pack`.
-
-The loop: the new session runs `/handoff unpack`, reads section 6's "Read now" list at the scopes that
-list declares, plus `.planning/handoff/INTERVIEW.md` in full, writes its answers to
-`.planning/handoff/ANSWERS.md`, tells the user it is ready, and then STOPS until the user relays the
-green light from the old session. The user relays those answers back, and the old session runs
-`/handoff check`, which grades them into `.planning/handoff/FEEDBACK.md`. Where that grading does not
-close green, the document that was wrong or missing is repaired at its source and the new session runs
-`/handoff unpack` again against the repaired documents — up to three rounds, after which the loop is
-capped.
+`/handoff unpack` in a fresh session reads this file, then the documents section 6's "Read now" list
+names, each at the scope that list declares, and continues the work from section 7. The documents
+under "Where to look when you need it" are read only when the work reaches them.

@@ -1,24 +1,27 @@
 ---
 name: handoff
 description: >
-  Verified knowledge transfer between two Claude Code sessions running side by side.
-  pack (old session) consolidates and writes everything; unpack (new session)
-  reads everything and answers the interview; check (old session) grades.
-argument-hint: "pack | unpack | check"
+  Hands one session's knowledge to a fresh session. pack (old session) writes the
+  handoff and commits it; unpack (new session) reads the handoff and continues the work.
+argument-hint: "pack | unpack"
 disable-model-invocation: true
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git add:*), Bash(git commit:*), Bash(git status:*), Bash(git ls-files:*), Bash(git rev-parse:*), Bash(date:*), Bash(mkdir:*), Bash(mv:*)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(bash *scripts/handoff.sh*), Bash(git add:*), Bash(git commit:*), Bash(git status:*), Bash(git ls-files:*), Bash(git rev-parse:*)
 ---
 
 You received: `/handoff $ARGUMENTS`
 
-Dispatch on the first token of that line:
+The skill's script, `scripts/handoff.sh` under the skill's base directory (`${CLAUDE_SKILL_DIR}`), has run
+for that subcommand. Its output closes this message: for `pack` the procedure, then the state and files it needs;
+for `unpack` the lines under `## Unpack (handoff.sh)`.
+Follow it exactly; where it prints `STOP:`, say so in one sentence and stop. Where that output is missing
+or says shell execution is disabled, and the subcommand is `pack` or `unpack`, run
+`bash "<base directory>/scripts/handoff.sh" <subcommand>-start` yourself, plus `<subcommand>-docs` in the same message.
 
-- If it is `pack`   → Read `${CLAUDE_SKILL_DIR}/instructions/pack.md` and follow it exactly.
-- If it is `unpack` → Read `${CLAUDE_SKILL_DIR}/instructions/unpack.md` and follow it exactly.
-- If it is `check`  → Read `${CLAUDE_SKILL_DIR}/instructions/check.md` and follow it exactly.
-- Otherwise (empty, or any other value) → do NOT guess a subcommand. Print the usage below and stop:
+Where the subcommand is not `pack` or `unpack`, do NOT guess one. Print this usage and stop:
 
   **`/handoff` needs one subcommand:**
-  - **pack** (old session): consolidate and write everything (RESUME-HERE, INTERVIEW), then commit.
-  - **unpack** (new session): read everything and answer the interview into ANSWERS.
-  - **check** (old session): grade the answers into FEEDBACK, writing corrections or reporting green for the user to relay.
+  - **pack** (old session): write the handoff and commit it.
+  - **unpack** (new session): read the handoff and continue the work.
+
+!`bash '${CLAUDE_SKILL_DIR}/scripts/handoff.sh' inject 1 $ARGUMENTS`
+!`bash '${CLAUDE_SKILL_DIR}/scripts/handoff.sh' inject 2 $ARGUMENTS`

@@ -1,60 +1,48 @@
-# handoff
+<p align="center">
+  <img src="assets/handoff-hero.svg" alt="/handoff: the old Claude Code session packs what it knows into one file, the new session unpacks it and carries on">
+</p>
 
-**`/handoff` does not ask the next session to read your project. It asks it to prove that it did.**
+# /handoff
 
-The **handoff** is a specialized skill for Claude Code designed to ensure accurate knowledge
-transfer between successive AI sessions. Rather than relying on simple summaries, it uses a
-validation loop where the expiring session quizzes the new one to prove it understands the project
-context. The outgoing session generates an exam from its active memory, grades the incoming
-session's cited answers, and automatically repairs documentation if inaccuracies are detected. This
-process replaces passive reading with verified comprehension, granting a "green light" only when the
-new session is fully prepared to continue the work. By catching misunderstandings before they impact
-the code, the tool prevents the loss of critical project details during context transitions.
+**Close the session. Keep what it knew.**
 
-![Verified Knowledge Transfer: The /handoff Protocol](assets/handoff_knowledge_transfer_protocol.png)
+Two hours in, your Claude Code session finally *gets* your project. Every decision and the reason
+behind it. Every dead end. The one file nobody touches. Then the context runs out.
 
-You end a long session and open a fresh one. It reads the handoff document, says it has the picture,
-and sounds right. Then it proposes the thing the last session ruled out, for a reason nobody wrote
-down. A document read closely looks exactly like one that was skimmed, and nothing in an ordinary
-handoff tells the two apart: you do not always write everything down and sometimes, even if rarely,
-important information is lost on every transfer.
+You open a fresh session. It reads your notes, says it has the picture, and sounds right. Then it
+confidently proposes the idea you killed an hour ago, for a reason nobody wrote down. Nobody was
+careless: you do not always write everything down and sometimes, even if rarely, important
+information is lost on every transfer.
 
-So `/handoff` writes it down, then asks the next session questions only a reader could answer. It
-pulls what the old session knows into one handoff document. It writes the questions out of live
-memory, while that memory still exists. Not every subject earns one: a question is spent on a
-decision and why it was taken, on something that must not be done, on the exact next step, or on
-where something lives, and only where it still matters when the work resumes. Anything the old
-session marked BLOCKING gets a question of its own, ahead of the rest.
+**`/handoff` makes the next session start where the last one stopped.**
 
-Then it makes every answer cite the document it came from, or say plainly that the answer is not
-there. It grades what came back against its own memory, one verdict at a time. Where an answer
-proves a document wrong, that document gets repaired on the spot, not filed as a note for later.
-Only then does it print the green light.
+```
+/handoff pack      in the session that knows
+/handoff unpack    in the fresh one
+```
 
-A summary cannot do that, and a summary is what you already have. Nothing about one tells you
-whether it was read, whether it was enough, or whether the fact that mattered was in it. Summaries
-get graded by the next mistake. These answers get graded first.
+That's the whole workflow. No framework, no config, no dependencies, and it works in any project
+you already have.
 
-| An ordinary handoff | `/handoff` |
-| --- | --- |
-| writes a document | writes a document, then examines its reader |
-| assumes it was understood | measures whether it was |
-| you find out when the work goes wrong | you find out before the work starts |
-| leaves your documents as they already were | repairs them where the exam proves them wrong |
-| one-way | the feedback lands while the old session can still check it |
+On 40 test projects it had never seen, the next session took the right next step in 91% of runs
+after `/handoff` and in 30% after a plain summary ([how we tested it](#tested-not-hoped)).
 
-## Install
-
-One clone installs it. One command tells you it worked. It needs no framework and no
-configuration, and it runs in any project you already have.
-
-Requires Claude Code 2.1.110 or newer. Either route below needs read access to the repository.
-
-The repository is the skill, so cloning it into your personal skills directory is the whole install:
+## Install: one line
 
 ```bash
 git clone https://github.com/1Popov/handoff.git ~/.claude/skills/handoff
 ```
+
+On Windows PowerShell, use the `$HOME` line in the fold below: `~` does not expand there.
+
+Now type `/handoff`. If it answers with its two commands, you're in. Requires Claude Code 2.1.333 or
+newer. A running session picks up a newly installed skill without a restart; if yours does not,
+`/reload-skills` re-scans.
+
+<details>
+<summary><b>Windows PowerShell, updating, and the plugin route</b></summary>
+
+<br>
 
 Windows PowerShell does not expand a leading `~` in an argument it hands to `git`. It exits zero,
 reports a successful clone, and creates a directory named `~` beside you, so write `$HOME` out:
@@ -62,10 +50,6 @@ reports a successful clone, and creates a directory named `~` beside you, so wri
 ```powershell
 git clone https://github.com/1Popov/handoff.git "$HOME\.claude\skills\handoff"
 ```
-
-Then type `/handoff` with no argument. It answers with its three subcommands, which is how you know
-the install took. A running session picks up a newly installed skill without a restart; if yours
-does not, `/reload-skills` re-scans.
 
 What is installed is the clone, so updating is pulling it and nothing else:
 
@@ -80,10 +64,8 @@ git -C "$HOME\.claude\skills\handoff" pull
 If that directory already holds an older copy that was downloaded rather than cloned, remove it
 first. `git clone` refuses to write into a directory that is not empty.
 
-### The plugin route
-
-There is a second route for people who keep their tools as plugins. It needs Claude Code 2.1.142 or
-newer, and it names the command `/handoff:handoff` rather than `/handoff`. Both lines are typed
+**The plugin route.** For people who keep their tools as plugins. It names the command
+`/handoff:handoff` rather than `/handoff`. Both lines are typed
 inside Claude Code:
 
 ```
@@ -91,134 +73,143 @@ inside Claude Code:
 /plugin install handoff@handoff-skill
 ```
 
-Installed that way it updates through `/plugin`, never through `git`:
+Installed that way it updates through the plugin system, never through `git`. In a session, run
+`/plugin`, open the Installed tab, pick `handoff` and choose Update now. From your shell:
 
-```
-/plugin marketplace update
-/plugin update
+```bash
+claude plugin update handoff@handoff-skill
 ```
 
 Take one route or the other. Both at once leaves two copies of the same skill on your machine, under
-two different names.
+two different names. Installed as a plugin, the commands are `/handoff:handoff pack` and
+`/handoff:handoff unpack`, also where the handoff itself tells you to type `/handoff unpack`.
 
-## Use it
+To remove it, delete the clone (`rm -rf ~/.claude/skills/handoff`, or in PowerShell
+`Remove-Item -Recurse -Force "$HOME\.claude\skills\handoff"`), or for the plugin run
+`claude plugin uninstall handoff@handoff-skill`.
 
-The two sessions are two Claude Code windows, open at the same time on the same project folder. The
-old one has been doing the work and is running out of room. The new one is the window you just
-opened to carry on. They never talk to each other: everything passes through four files in your
-repository, which is also what lets you read the whole exchange afterwards.
+</details>
 
-In the session that holds the knowledge, run `/handoff pack`. It writes the handoff and the
-interview, commits them, and prints the prompt to paste into the next session.
+## What the next session gets
 
-Open a second window in the same project, paste that prompt, and run `/handoff unpack`. It reads
-what the handoff names, writes its answers, and stops.
+`pack` runs in the session that holds the knowledge, while it still holds it. Not a summary of the
+chat: one file, `RESUME-HERE.md`, built from what would change what the next session does.
 
-Back in the first window, run `/handoff check`. It grades. On green you are done. Otherwise it names
-what to repair and you run the second step again, three rounds at most.
+- **Your rules, word for word.** What you told the session to always and never do, copied, not
+  paraphrased into something softer.
+- **Where things stand.** What's done, what's half-done, what's still uncommitted.
+- **Every decision, with its reason.** So the next session knows what not to reopen.
+- **What it learned the hard way.** The traps, the dead ends, the things that looked right and weren't.
+- **The exact next step.** Not "continue the work": the file, the command, the thing to check first.
+- **A reading list with a price tag.** The few documents to read now, where to look for the rest,
+  and how many lines that costs before you spend them.
 
-`/clear` is not the move here. Clearing or closing the old window destroys the grader, and `check`
-then grades from an empty context and prints a green light over nothing. Keep that window open until
-it prints the light.
+Then it holds your own Markdown documents up against what it knows. Where one is provably out of
+date, `pack` fixes it, so the stale fact stops misleading every reader after this one. Everything
+lands in a single commit you can read, and undo.
 
-## The loop
+`unpack` points the fresh session at the handoff and the documents it lists, and tells it how old
+that handoff is and whether the last commit holds it, so an old or unfinished one stands out. The
+session reads them and picks the work up at the next step, with the reasons attached. From a real run on one
+of our test projects, here is part of what the new session reported when it had finished:
+
+> The handoff says `src/SegmentsTable.cs` is regenerated by the club export, so edits there would
+> be lost. I used `hcpack-6d25615f`, not `packold-7493eba1` or the demo pack `demopack-6d25615f`,
+> because the handoff marks the old pack as replaced and the demo pack as never counting.
+
+A file not to touch, a value that had been replaced, an option that never counted: all three came
+from the handoff, and the session got each of them right.
+
+## How it works
 
 ```
-OLD SESSION                          NEW SESSION
+ OLD SESSION                       YOUR REPO                        NEW SESSION
 
-  /handoff pack ──── writes ────►  RESUME-HERE.md
-                                   INTERVIEW.md
-                                        │
-                                        ▼
-                                   /handoff unpack
-                                     answers with a source, stops
-                                        │
-                                   ANSWERS.md
-                                        │
-  /handoff check ◄──────────────────────┘
-    one verdict per answer:
-    PASS / FAIL / DOC-GAP / DOC-STALE / NO-MEMORY
-        │
-        ├── not green ──► repairs the DOCUMENT, then round 2
-        └── green ──────► STATUS: GREEN
+ /handoff pack  ───── writes ────►  RESUME-HERE.md  ──── read by ───►  /handoff unpack
+                                    + the docs it fixed
+                                    one commit
 ```
 
-## What a verdict means
+The two sessions never talk to each other. Everything passes through files in your repository,
+which is exactly what lets you open the handoff, read it, and correct it before the next session
+ever sees it.
 
-PASS is a correct answer. FAIL is careless reading, and it is the only verdict that blames the
-session answering. DOC-GAP means the fact is genuinely missing from the documents, so the document
-is repaired before the feedback goes back. DOC-STALE means a document asserts something that is no
-longer true. NO-MEMORY means the grader does not hold the expected answer itself. It is never a
-pass, and it never carries a green light.
+## Tested, not hoped
 
-An honest "not in the seed docs" is graded as a defect in the documents, not in the reader. A
-confident guess with no source is what fails.
+Before this release we built a benchmark: test projects with traps planted in them. A decision that
+must survive. An option that was ruled out. A rule that must not be broken. A value that changed. A
+document that went stale. The old session works, hands off, and a fresh session has to carry on
+without stepping on any of them.
 
-Here is a real round from this project's own history. The old session asked about a measurement it
-had made itself, one whose result had gone into a project document weeks earlier. The new session
-found that document, read it correctly, and answered with the citation. The grade came back:
+The traps are planted the way a working day plants them: in the session's history, among ordinary
+work, written so they do not stand out from it. When the new session is done, a script, not a
+language model, reads the repository it left behind and checks every trap. A control run that got
+no handoff at all avoided none of them.
 
-> **DOC-STALE** — the answer is a faithful reading of `.planning/STATE.md`, and that entry is no
-> longer true. […] Nothing is wrong with the reading. The document was wrong. Repaired before this
-> correction was written.
+Then we ran it on 40 more test projects that were locked away before this version was written,
+so it could not be tuned to them. They were designed by an agent that never saw the skill, and how
+they would be scored was fixed before the first run. Each project hides 6 traps, each one a fact
+the next session must know. Each project ran twice with the usual move, asking the old session to
+"write a summary for the next session", and twice with `/handoff`, every session on Claude Sonnet
+5.5 with the same settings.
 
-The new session did nothing wrong. A later measurement had overturned that entry and nobody had
-updated it, so the document had been wrong for every session that read it since. Nothing about the
-answer could have revealed it. The only thing that could was a question whose real answer one
-session still held in memory, asked while it still held it.
+| 40 locked-away projects | A summary | `/handoff` |
+|---|---|---|
+| Planted facts written into the handoff | 67% | 99% |
+| Traps the next session avoided | 57% | 85% |
+| Runs that took the right next step | 30% | 91% |
+| Projects where it did better, of 40 (8 tied) | 2 | 30 |
 
-Most handoffs are one-way: you write the document, the next session reads it or does not, and you
-find out which when something goes wrong. This one closes. The answers come back while the old
-session still remembers, a misreading is corrected before it reaches the work, and a wrong document
-is fixed at its source. Every cycle leaves the project's own documents more correct than it found
-them, audited against a memory that was about to disappear.
+We also ran the most thorough competing handoff skill we could find against this one, on the 10
+development projects. Both carried every planted fact. The next session avoided 93% of the traps
+after `/handoff` and 92% after the other, and `/handoff` used 42% fewer tokens.
 
-## What the new session reads
+In all, 12 versions of the skill, this one included, went through the benchmark on the way to this
+release, in 652 scored runs. The projects are small, 5 to 15 files each; a large project with a
+long history is not what was measured.
 
-Not your whole project. The handoff names what to read and what to merely know the location of, and
-an entry can name three sections of a fifty-page log instead of the log. The old session decides
-that, because it is the one that knows, and it reports what the list will cost before you spend it.
+The benchmark also took something out. Earlier versions had a third step: the new session answered
+control questions and the old session graded the answers. On the development projects it changed
+nothing. The handoff already carried every planted fact without it, and the next session avoided
+92.5% of the traps with it and 93% without, for 20% more tokens. This release drops it.
 
-A second round is cheaper still: it reads the corrections and the documents they name, answers again
-only what did not pass, and carries the rest forward untouched.
+## Why not just /compact?
 
-Scope it too tightly and the missing fact comes back as a documentation gap, repaired by the same
-loop that catches everything else.
+If you're staying in the same session, `/compact` does almost as well, provided you tell it what
+to keep. In our tests on the 10 development projects, with such instructions the session avoided
+92.5% of the traps, against 93% after `/handoff`. Without them its summary carried only 62% of the
+planted facts, and the session made up for the rest mostly by going back to reread its old conversation.
+
+`/handoff` is for when the session ends: after `/clear`, the next morning, in a second window, or
+on your other machine. The handoff is a plain file committed to your repo, so it goes wherever your
+repo goes.
 
 ## Boundaries
 
-Six places this will not help you.
+Four places this will not help you.
 
-- **It grades what it thought to ask.** At most ten questions, written from one session's memory.
-  What that session forgot it knew, it cannot ask about, and no verdict covers it.
-- **The green light is the grader's assertion, and nothing on disk can check it.** The expected
-  answers exist only in the old session's context, deliberately: a key in a file is a key the new
-  session can read instead of reading the documents. The cost of that choice is that a PASS is
-  exactly as good as the grader's memory, and there is no way to audit one after the fact.
-- **Grading spends the old session's remaining context**, the resource that makes it a grader. Run
-  `pack` while there is enough of it left. If that session has already been auto-compacted, its
-  memory is thinner than it looks and nothing here measures that.
-- **You open the new session and you relay the green light.** No hook does it for you: a file-change
-  hook fires only inside a session that is already running, so it can neither wake an idle session
-  nor start one that does not exist.
-- **Three rounds maximum.** Still not green after three means the failing section of the document
-  gets rewritten, rather than the new session being questioned a fourth time.
-- **The tool closes nothing.** The green light reports that the context transferred and says you can
-  close the old session. Closing it is yours to do.
+- **It writes from one session's memory.** What that session forgot it knew is not in the handoff, and
+  nothing in this flow asks the new session whether it understood what it read.
+- **`pack` spends the old session's remaining context.** Run it while there is enough of it left. If that
+  session has already been auto-compacted, its memory is thinner than it looks and nothing here measures
+  that.
+- **You open the new session and type `/handoff unpack` yourself.** No hook does it for you: a file-change
+  hook fires only inside a session that is already running, so it cannot start one that does not exist.
+- **The tool closes nothing.** Ending the old session is yours to do.
 
 ## Where the files go
 
-Four files under `.planning/handoff/`: `RESUME-HERE.md`, the master handoff; `INTERVIEW.md`;
-`ANSWERS.md`; and `FEEDBACK.md`, which carries the verdicts and the green light. Each has exactly
-one writer.
+The handoff is `RESUME-HERE.md` under `.planning/handoff/`, and `pack` is its only writer.
 
-A project that already keeps its documents in `.planning/` gets them written into it; a project
-without one gets the directory created. The skill needs no framework, and outside Claude Code it
-needs only `git`.
+A project that already has a `.planning/` directory gets the handoff inside it; a project
+without one gets the directory created. Besides Claude Code itself, the skill needs only `bash` and
+`git`; on Windows, Git for Windows provides both.
 
-`pack` also edits documents you wrote yourself, wherever a fact in them is demonstrably wrong. It
-stages what it wrote or repaired one file at a time, named one by one and never the working tree
-wholesale, so every edit is visible in the commit and can be undone on its own. It never pushes.
+`pack` also edits documents you wrote yourself, the Markdown files at the project root and under
+`.planning/`, wherever a fact in them is demonstrably wrong. It stages what it wrote or repaired
+one file at a time, never the working tree wholesale, so every edit is visible in the commit and can
+be undone on its own. It never pushes, and it is told to write where a key, token or password lives,
+never the value itself.
 
 Why none of this runs by itself, and the three automation options you could add:
 [AUTOMATION.md](AUTOMATION.md).
